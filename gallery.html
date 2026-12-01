@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | My Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">My Personal Website</div>
+        <nav>
+            <a class="nav-link" href="index.html">🏠 Home</a>
+            <a class="nav-link" href="background.html">Background</a>
+            <a class="nav-link" href="education.html">Education</a>
+            <a class="nav-link" href="family.html">Family</a>
+            <a class="nav-link" href="friends.html">Friends</a>
+            <a class="nav-link" href="hobby.html">Hobby</a>
+            <a class="nav-link" href="interest.html">Interest</a>
+            <a class="nav-link active" href="gallery.html">Gallery</a>
+        </nav>
+    </div>
+</header>
+<main>
+   <section class="gallery-hero">
+    <p>A COLLECTION OF MEMORIES</p>
+    <h1>My Gallery</h1>
+    <p>A visual collection of my favourite memories.</p>
+</section>
+
+    <div class="content-container">
+        <div class="gallery-grid">
+            <img src="images/gallery1.jpg" alt="Gallery Image 1">
+            <img src="images3/gallery2.jpg" alt="Gallery Image 2">
+            <img src="images3/gallery3.jpg" alt="Gallery Image 3">
+            <img src="images3/gallery4.jpg" alt="Gallery Image 4">
+            <img src="images3/gallery5.jpg" alt="Gallery Image 5">
+            <img src="images3/gallery6.jpg" alt="Gallery Image 6">
+            <img src="images3/gallery7.jpg" alt="Gallery Image 7">
+            <img src="images3/gallery8.jpg" alt="Gallery Image 8">
+            
+         </div>
+    </div>
+<!-- MUSIC SECTION -->
+
+<section class="gallery-music">
+
+    <p class="music-label">MY MUSIC COLLECTION</p>
+
+    <h2>My Favourite Songs</h2>
+
+    <p class="music-description">
+        These are four of my favourite songs that I enjoy listening to.
+    </p>
+
+    <div class="music-grid">
+
+        <!-- SONG 1 -->
+        <div class="music-card">
+            <div class="music-icon">♫</div>
+            <h3>Song One</h3>
+            <p>Surat Cinta Untuk Starla</p>
+
+            <audio controls>
+                <source src="audio/gal1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+
+        <!-- SONG 2 -->
+        <div class="music-card">
+
+            <div class="music-icon">♫</div>
+            <h3>Song Two</h3>
+            <p>Asal Kau Bahagia</p>
+
+            <audio controls>
+                <source src="audio/gal2.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+</section>
+
+
+</main>
+
+<div class="page-navigation">
+    <a href="moments.html">← Back</a>
+    <a href="index.html">🏠 Home</a>
+    <a href="index.html">Forward →</a>
+</div>
+
+<footer class="footer">
+    <p>© 2026 My Personal Website | IML254</p>
+</footer>
+
+
+<!-- UNIVERSAL IMAGE POPUP -->
+
+<div class="image-popup" id="imagePopup">
+
+    <button class="popup-close" id="popupClose">
+        &times;
+    </button>
+
+    <img id="popupImage" src="" alt="Popup Image">
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const popup = document.getElementById("imagePopup");
+    const popupImage = document.getElementById("popupImage");
+    const closeButton = document.getElementById("popupClose");
+
+    // Detect all images inside MAIN
+    const images = document.querySelectorAll("main img");
+
+    images.forEach(function(image) {
+
+        image.classList.add("popup-image-trigger");
+
+        image.addEventListener("click", function() {
+
+            popupImage.src = this.src;
+            popupImage.alt = this.alt;
+
+            popup.classList.add("show");
+
+        });
+
+    });
+
+    // Close popup
+    closeButton.addEventListener("click", function() {
+        popup.classList.remove("show");
+    });
+
+    // Click outside image
+    popup.addEventListener("click", function(event) {
+
+        if (event.target === popup) {
+            popup.classList.remove("show");
+        }
+
+    });
+
+    // Escape key
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            popup.classList.remove("show");
+        }
+
+    });
+
+});
+
+</script>
+</body>
+</html>
+
